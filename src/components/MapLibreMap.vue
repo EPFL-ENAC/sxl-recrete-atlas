@@ -198,7 +198,7 @@ onMounted(() => {
   map.addControl(
     new AttributionControl({
       compact: false,
-      customAttribution: `🔴 receiving project – Website Last updated : ${lastCsvDate} – © <a href="https://www.epfl.ch/labs/sxl/" target="_blank">SXL</a>`
+      customAttribution: `🔴 receiving project – Website Last updated : ${lastCsvDate} – © <a href="https://www.epfl.ch/labs/sxl/" target="_blank" rel="noopener noreferrer">SXL</a>`
     })
   )
   const positionControl = new DivControl({ id: 'map-position' })

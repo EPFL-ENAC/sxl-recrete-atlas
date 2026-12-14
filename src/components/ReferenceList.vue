@@ -4,7 +4,7 @@
       <li v-for="(refe, key) in item?.reference" :key="key">
         <span v-if="referencesMap[refe].url">
           [{{ refe }}]:
-          <a target="_blank" :href="referencesMap[refe].url">
+          <a target="_blank" rel="noopener noreferrer" :href="referencesMap[refe].url">
             {{ referencesMap[refe].text }}
           </a>
         </span>
