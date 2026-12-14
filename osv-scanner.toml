@@ -1,0 +1,12 @@
+# OSV-Scanner reads this file next to npm-shrinkwrap.json.
+
+[[IgnoredVulns]]
+id = "GHSA-mp7h-j8pr-w35w"
+reason = """
+False positive for vue-i18n 11.5.0. The fix shipped in 11.4.14, and 11.5.0 \
+contains it (isUnsafeLocale in mergeLocaleMessage). The OSV record has a range \
+'introduced: 7.0.0' with no upper bound, meant for versions before 9.0.0, so \
+OSV-Scanner flags every version from 7.0.0 up. npm audit, which reads the \
+GitHub advisory range (<= 11.4.13), does not report it. Remove this entry \
+when the OSV record is corrected.\
+"""

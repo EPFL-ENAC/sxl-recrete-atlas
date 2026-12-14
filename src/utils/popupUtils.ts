@@ -20,6 +20,16 @@ function getImage(imagePath: string | null | undefined): string {
   // Use the 1920 version for popup display
   return get1920to512ImageUrl(imagePath)
 }
+/** Escapes text for use in HTML content and in quoted attribute values. */
+function escapeHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 export function generatePopupHTML(
   features: MapGeoJSONFeature[],
   locale: ProjectLang,
@@ -53,19 +63,19 @@ export function generatePopupHTML(
       console.error('Name is undefined for feature:', features[0])
       return ''
     }
-    let result = `<h3>${prop[`name_${locale}`]}</h3>`
+    let result = `<h3>${escapeHtml(prop[`name_${locale}`])}</h3>`
     if (prop.image === undefined) {
       console.error('Image is undefined for feature:', features[0])
       return result
     }
     if (prop.image !== '') {
-      result += `<img src="${getImage(prop.image)}" alt="${prop.image_credit}" style="width:100%;height:auto;"/>`
+      result += `<img src="${escapeHtml(getImage(prop.image))}" alt="${escapeHtml(prop.image_credit)}" style="width:100%;height:auto;"/>`
     }
     if (prop[`description_${locale}`]) {
-      result += `<p>${prop[`description_${locale}`]}</p>`
+      result += `<p>${escapeHtml(prop[`description_${locale}`])}</p>`
     }
     if (prop.image_credit) {
-      result += `<p style="font-size:0.8em;color:#666;">${t('image_credit')}: ${prop.image_credit}</p>`
+      result += `<p style="font-size:0.8em;color:#666;">${t('image_credit')}: ${escapeHtml(prop.image_credit)}</p>`
     }
     result += `<span style="color:#777; cursor:pointer; display:flex; justify-content:center;">Click for more info</span>`
     return result

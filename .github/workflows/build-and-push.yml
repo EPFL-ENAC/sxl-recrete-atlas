@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: EPFL-ENAC/epfl-enac-build-push-deploy-action/.github/workflows/deploy.yml@v5.0.0
+    uses: EPFL-ENAC/epfl-enac-build-push-deploy-action/.github/workflows/deploy.yml@eb98afa2b3202df1af71f04b2d57c7b985070277 # v5.0.0
     secrets:
       token: ${{ secrets.CD_TOKEN }}
     with:

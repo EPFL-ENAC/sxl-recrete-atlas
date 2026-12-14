@@ -247,7 +247,12 @@ function closeDrawer() {
       <!-- <LocaleSelector class="mr-5" /> -->
 
       <template v-if="smAndUp" #append>
-        <a href="https://www.epfl.ch/labs/sxl/" target="_blank" class="pl-10 pr-5">
+        <a
+          href="https://www.epfl.ch/labs/sxl/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pl-10 pr-5"
+        >
           <v-img :src="epflLogoUrl" width="100px" />
         </a>
       </template>
