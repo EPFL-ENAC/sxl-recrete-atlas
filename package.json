@@ -62,7 +62,7 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "rimraf": "^6.1.5",
-    "sass": "^1.61.0",
+    "sass": "^1.108.2",
     "stylelint": "^16.19.1",
     "stylelint-config-standard": "^38.0.0",
     "stylelint-config-standard-scss": "^14.0.0",
