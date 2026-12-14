@@ -27,7 +27,7 @@
   "dependencies": {
     "@types/dompurify": "^3.2.0",
     "@types/marked": "^5.0.0",
-    "@vueuse/core": "^10.9.0",
+    "@vueuse/core": "^10.11.1",
     "axios": "^1.6.8",
     "dompurify": "^3.0.4",
     "events": "^3.3.0",
