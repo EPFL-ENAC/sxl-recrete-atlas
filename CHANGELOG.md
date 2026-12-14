@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.1](https://github.com/EPFL-ENAC/sxl-recrete-atlas/compare/v1.11.0...v1.11.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* pass the Trivy gate, run unprivileged nginx and upgrade vulnerable packages ([#161](https://github.com/EPFL-ENAC/sxl-recrete-atlas/issues/161)) ([7cbb3ed](https://github.com/EPFL-ENAC/sxl-recrete-atlas/commit/7cbb3ed0a9187a6be7eac1abff560275f7f66249))
+
 ## 1.0.0 (2026-12-14)
 
 
