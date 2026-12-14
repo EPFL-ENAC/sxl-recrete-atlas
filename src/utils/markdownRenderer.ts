@@ -26,10 +26,10 @@ marked.use(markedEmoji(emojiOptions))
 // Create a custom renderer that handles image URLs
 function createImageRenderer() {
   const renderer = new marked.Renderer()
-  
+
   // Handle regular image tags
   const originalImageRenderer = renderer.image
-  renderer.image = function(href, title, text) {
+  renderer.image = function (href, title, text) {
     if (href && href.startsWith('/images/')) {
       href = getImageUrl(href)
     }
@@ -37,9 +37,9 @@ function createImageRenderer() {
   }
 
   // Handle HTML elements (picture, source with srcset)
-  renderer.html = function(html) {
+  renderer.html = function (html) {
     let transformedHtml = html
-    
+
     // Transform srcset attributes in source and img elements
     transformedHtml = transformedHtml.replace(
       /(<(?:source|img)[^>]*?)srcset="([^"]*?)"/gi,
@@ -50,7 +50,7 @@ function createImageRenderer() {
             const parts = src.trim().split(/\s+/)
             const url = parts[0]
             const descriptor = parts.slice(1).join(' ')
-            
+
             if (url.startsWith('/images/')) {
               const transformedUrl = getImageUrl(url)
               return descriptor ? `${transformedUrl} ${descriptor}` : transformedUrl
@@ -58,11 +58,11 @@ function createImageRenderer() {
             return src.trim()
           })
           .join(', ')
-        
+
         return `${elementStart}srcset="${transformedSrcset}"`
       }
     )
-    
+
     // Transform regular src attributes in img tags within HTML
     transformedHtml = transformedHtml.replace(
       /(<img[^>]*?)src="([^"]*?)"/gi,
@@ -73,10 +73,10 @@ function createImageRenderer() {
         return match
       }
     )
-    
+
     return transformedHtml
   }
-  
+
   return renderer
 }
 
@@ -85,9 +85,9 @@ function createImageRenderer() {
  */
 export function parseMarkdown(content: string): string {
   const renderer = createImageRenderer()
-  return marked.parse(content, { 
-    headerIds: false, 
-    mangle: false, 
-    renderer 
+  return marked.parse(content, {
+    headerIds: false,
+    mangle: false,
+    renderer
   })
 }

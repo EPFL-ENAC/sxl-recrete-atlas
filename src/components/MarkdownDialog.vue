@@ -39,7 +39,6 @@ watch(
   }
 )
 
-
 watch(
   () => props.contentUrl,
   (contentUrl) => {

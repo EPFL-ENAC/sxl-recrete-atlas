@@ -11,7 +11,7 @@ export function getImageUrl(imagePath: string): string {
   if (imagePath.startsWith('http')) {
     return imagePath
   }
-  
+
   // Normalize the path by removing any leading /images/ or images/ prefix
   let cleanPath = imagePath
   if (cleanPath.startsWith('/images/')) {
@@ -21,7 +21,7 @@ export function getImageUrl(imagePath: string): string {
   } else if (cleanPath.startsWith('/')) {
     cleanPath = cleanPath.substring(1)
   }
-  
+
   // Combine base URL with clean path, ensuring proper formatting
   const base = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl
   return `${base}/${cleanPath}`
