@@ -36,7 +36,7 @@
     "maplibre-gl": "^5.24.1",
     "marked": "^5.1.2",
     "marked-emoji": "^1.4.0",
-    "pinia": "^2.0.32",
+    "pinia": "^2.3.1",
     "vue": "^v3.4.25",
     "vue-i18n": "^11.5.0",
     "vue-router": "^4.1.6",
