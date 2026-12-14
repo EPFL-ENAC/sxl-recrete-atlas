@@ -31,7 +31,7 @@
     "axios": "^1.6.8",
     "dompurify": "^3.0.4",
     "events": "^3.3.0",
-    "floating-vue": "^5.2.2",
+    "floating-vue": "^5.4.0",
     "jszip": "^3.10.1",
     "maplibre-gl": "^5.24.1",
     "marked": "^5.1.2",
