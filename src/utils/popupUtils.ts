@@ -14,11 +14,11 @@ import { useUiStore } from '@/stores/ui'
 const uiStore = useUiStore()
 
 function getImage(imagePath: string | null | undefined): string {
-    if (!imagePath) {
-      return defaultImage;
-    }
-    // Use the 1920 version for popup display
-    return get1920to512ImageUrl(imagePath)
+  if (!imagePath) {
+    return defaultImage
+  }
+  // Use the 1920 version for popup display
+  return get1920to512ImageUrl(imagePath)
 }
 export function generatePopupHTML(
   features: MapGeoJSONFeature[],
@@ -216,58 +216,58 @@ export function handleClusterExplosion(
   const source = map.getSource('buildings') as GeoJSONSource
   const clusterId = feature.properties.cluster_id
 
-  source.getClusterLeaves(clusterId, Infinity, 0, (error, result) => {
-    if (error) {
+  source.getClusterLeaves(clusterId, Infinity, 0).then(
+    (result) => {
+      // Check if result is valid
+      if (!result) {
+        console.error('No features returned from cluster')
+        return
+      }
+
+      // Convert result to MapGeoJSONFeature[] for our function
+      const features = result as unknown as MapGeoJSONFeature[]
+
+      // Generate and add the exploded layer
+      const explodedGeoJson = generateClusterExplodedLayer(features, lngLat)
+
+      // Add source and layers to map
+      map.addSource('exploded-cluster-source', {
+        type: 'geojson',
+        data: explodedGeoJson
+      })
+
+      // Add line layer for connections (rendered first so points appear on top)
+      map.addLayer({
+        id: 'exploded-cluster-lines',
+        type: 'line',
+        source: 'exploded-cluster-source',
+        filter: ['==', 'isConnectionLine', true],
+        paint: {
+          'line-color': '#111',
+          'line-width': 2,
+          'line-dasharray': [1, 2]
+        }
+      })
+
+      // Add circle layer for exploded points
+      map.addLayer({
+        id: 'exploded-cluster-layer',
+        type: 'circle',
+        source: 'exploded-cluster-source',
+        filter: ['!=', 'isConnectionLine', true],
+        paint: {
+          'circle-radius': 8,
+          'circle-color': '#ff3333',
+          'circle-opacity': 0.7,
+          'circle-stroke-color': '#fff',
+          'circle-stroke-width': 2
+        }
+      })
+    },
+    (error) => {
       console.error('Error getting cluster leaves:', error)
-      return
     }
-
-    // Check if result is valid
-    if (!result) {
-      console.error('No features returned from cluster')
-      return
-    }
-
-    // Convert result to MapGeoJSONFeature[] for our function
-    const features = result as unknown as MapGeoJSONFeature[]
-
-    // Generate and add the exploded layer
-    const explodedGeoJson = generateClusterExplodedLayer(features, lngLat)
-
-    // Add source and layers to map
-    map.addSource('exploded-cluster-source', {
-      type: 'geojson',
-      data: explodedGeoJson
-    })
-
-    // Add line layer for connections (rendered first so points appear on top)
-    map.addLayer({
-      id: 'exploded-cluster-lines',
-      type: 'line',
-      source: 'exploded-cluster-source',
-      filter: ['==', 'isConnectionLine', true],
-      paint: {
-        'line-color': '#111',
-        'line-width': 2,
-        'line-dasharray': [1, 2]
-      }
-    })
-
-    // Add circle layer for exploded points
-    map.addLayer({
-      id: 'exploded-cluster-layer',
-      type: 'circle',
-      source: 'exploded-cluster-source',
-      filter: ['!=', 'isConnectionLine', true],
-      paint: {
-        'circle-radius': 8,
-        'circle-color': '#ff3333',
-        'circle-opacity': 0.7,
-        'circle-stroke-color': '#fff',
-        'circle-stroke-width': 2
-      }
-    })
-  })
+  )
 
   return clusterId
 }

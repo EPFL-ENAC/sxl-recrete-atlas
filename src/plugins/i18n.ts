@@ -52,7 +52,7 @@ export default createI18n({
         try {
           const region = ctx.list?.(0) as string
           return regionOfEn.of(region)
-        } catch (error) {
+        } catch {
           return ctx.list?.(0) as string // Fallback to the original region code if an error occurs
         }
       }

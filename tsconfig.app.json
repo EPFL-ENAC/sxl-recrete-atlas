@@ -10,7 +10,7 @@
     "src/**/__tests__/*"
   ],
   "compilerOptions": {
-    "types": ["vite/client"],
+    "types": ["vite/client", "geojson"],
     "composite": true,
     "esModuleInterop": true,
     "resolveJsonModule": true,

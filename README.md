@@ -42,12 +42,12 @@ This project is built with [Vue.js](https://vuejs.org/) (v3) and utilizes [Vueti
     *   [Vite](https://vitejs.dev/): As the frontend build tool and development server.
     *   [Vitest](https://vitest.dev/): For running unit tests.
     *   [TypeScript](https://www.typescriptlang.org/): For adding static types to JavaScript.
-    *   [ESLint](https://eslint.org/): For code linting to maintain code quality.
-    *   [Prettier](https://prettier.io/): For code formatting.
+    *   [Oxlint](https://oxc.rs/docs/guide/usage/linter): For code linting to maintain code quality.
+    *   [Oxfmt](https://oxc.rs/docs/guide/usage/formatter): For code formatting.
     *   [Stylelint](https://stylelint.io/): For linting CSS and SCSS styles.
     *   ImageMagick: Utilized via the optimize-images.sh script to optimize images by resizing and converting them to WebP format.
     *   [Rimraf](https://github.com/isaacs/rimraf): Used in the `clean-optimize-images` script for deleting files and folders.
-    *   [npm-run-all](https://github.com/mysticatea/npm-run-all): To run multiple npm scripts in parallel or sequentially (e.g., in the `build` script).
+    *   [npm-run-all2](https://github.com/bcomnes/npm-run-all2): To run multiple npm scripts in parallel or sequentially (e.g., in the `build` script).
     *   [Lefthook](https://github.com/evilmartians/lefthook): For managing Git hooks.
     *   [Commitlint](https://commitlint.js.org/): For linting commit messages.
 
@@ -113,7 +113,7 @@ npm run build
 npm run test:unit
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Lint with [Oxlint](https://oxc.rs/docs/guide/usage/linter)
 
 ```sh
 npm run lint

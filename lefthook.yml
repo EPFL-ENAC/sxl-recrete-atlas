@@ -5,8 +5,8 @@
 #
 pre-push:
   commands:
-    eslint-audit:
-      tags: frontend eslint
+    oxlint-audit:
+      tags: frontend oxlint
       run: npm run lint
     typescript-audit:
       tags: frontend typescript
@@ -20,10 +20,10 @@ commit-msg:
 pre-commit:
   parallel: true
   commands:
-    eslint:
+    oxlint:
       glob: "*.{js,ts,jsx,tsx,vue}"
-      tags: frontend eslint
-      run: npx eslint {staged_files} --fix
+      tags: frontend oxlint
+      run: npx oxlint {staged_files} --fix
     stylelint:
       glob: "*.{css,scss}"
       tags: frontend stylelint

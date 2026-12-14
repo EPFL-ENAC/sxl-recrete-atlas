@@ -1,11 +1,13 @@
+import type { Map as MapLibreMap } from 'maplibre-gl'
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, shallowRef } from 'vue'
 
 export const useUiStore = defineStore('ui', () => {
   // State
   const drawerRail = ref(true)
   const resetMapTrigger = ref(0)
-  const mapInstance = ref<maplibregl.Map | null>(null)
+  // shallowRef: the map instance must not become a deep reactive proxy.
+  const mapInstance = shallowRef<MapLibreMap | null>(null)
 
   // Actions
   function toggleDrawerRail() {
@@ -20,7 +22,7 @@ export const useUiStore = defineStore('ui', () => {
     resetMapTrigger.value++
   }
 
-  function setMap(map: maplibregl.Map) {
+  function setMap(map: MapLibreMap): void {
     // You can store the map instance in the store if needed
     // For example: this.mapInstance = map
     console.log('Map instance set in UI store:', map)
@@ -28,7 +30,7 @@ export const useUiStore = defineStore('ui', () => {
   }
 
   // Return state and actions
-  function getMap() {
+  function getMap(): MapLibreMap | null {
     // Return the map instance if stored
     return mapInstance.value
   }

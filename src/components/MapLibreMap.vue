@@ -11,7 +11,6 @@ import {
   MapTouchEvent,
   NavigationControl,
   Popup,
-  type Callback,
   type LngLatLike,
   type MapGeoJSONFeature,
   type StyleSpecification
@@ -551,11 +550,9 @@ function addProjects() {
       if (property?.cluster && map) {
         const clusterId = property?.cluster_id
         const source = map.getSource('buildings') as GeoJSONSource
-        source.getClusterLeaves(
-          clusterId,
-          Infinity,
-          0,
-          callbackOnLeaves as Callback<Array<GeoJSON.Feature>>
+        source.getClusterLeaves(clusterId, Infinity, 0).then(
+          (leaves) => callbackOnLeaves(null, leaves as MapGeoJSONFeature[]),
+          (error) => callbackOnLeaves(error, [])
         )
         return // Exit early when handling a cluster
       } else {

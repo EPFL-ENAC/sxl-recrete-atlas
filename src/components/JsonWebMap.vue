@@ -36,10 +36,7 @@ const isProjectDialogOpen = defineModel('isProjectDialogOpen', {
   default: false
 })
 
-const project = defineModel<Project, string>('project', {
-  default: undefined,
-  type: Object
-})
+const project = defineModel<Project | undefined>('project')
 
 onMounted(() => {
   axios
