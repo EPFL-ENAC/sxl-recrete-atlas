@@ -38,7 +38,7 @@
     "marked-emoji": "^1.4.3",
     "pinia": "^2.3.1",
     "vue": "^v3.4.25",
-    "vue-i18n": "^11.5.0",
+    "vue-i18n": "^11.5.2",
     "vue-router": "^4.6.5",
     "vue3-cookies": "^1.0.6",
     "vuetify": "^3.13.8"
